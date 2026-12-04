@@ -10,3 +10,432 @@
   <p>Halaman HTML pertama saya di GitHub Pages.</p>
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUANGPULIH | Kenali Emosimu</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #e7f5ee, #f7f3ff);
+  color: #294b43;
+}
+
+header {
+  padding: 20px;
+  text-align: center;
+  background: #438b78;
+  color: white;
+}
+
+header h1 {
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
+main {
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px #00000010;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: #438b78;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 15px;
+  border: 1px solid #cbded5;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+button {
+  background: #438b78;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  width: 100%;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #326d5d;
+}
+
+.option {
+  background: #edf7f3;
+  color: #294b43;
+  border: 1px solid #d5e9df;
+  text-align: left;
+}
+
+.option:focus {
+  outline: 3px solid #a5d7c2;
+}
+
+.hidden {
+  display: none;
+}
+
+.progress {
+  height: 10px;
+  background: #e1e9e4;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: #438b78;
+  transition: width 0.3s;
+}
+
+.score {
+  font-size: 40px;
+  text-align: center;
+  color: #438b78;
+  font-weight: bold;
+}
+
+.note {
+  background: #fff7df;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #668077;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌿 RUANGPULIH</h1>
+  <p>Kenali Emosimu, Tumbuh Pelan</p>
+</header>
+
+<main>
+
+<section class="card" id="welcome">
+  <h2>Selamat Datang!</h2>
+  <p>Ruang aman untuk belajar mengenali dan mengelola emosi.</p>
+
+  <label for="username">Username nama buah</label>
+  <input id="username" placeholder="Contoh: Mangga">
+
+  <label for="age">Usia</label>
+  <input id="age" type="number" min="10" max="100"
+         placeholder="Masukkan usia">
+
+  <button onclick="startTest()">Mulai Tes Emosi</button>
+  <p id="error" role="alert"></p>
+
+  <p class="note">
+    Tes ini merupakan alat refleksi diri, bukan diagnosis psikologis.
+  </p>
+</section>
+
+<section class="card hidden" id="quiz">
+  <p id="greeting"></p>
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <p id="questionNumber"></p>
+  <h2 id="question"></h2>
+  <div id="options"></div>
+</section>
+
+<section class="card hidden" id="result">
+  <h2>Hasil Tes Emosimu 🌱</h2>
+  <p id="resultName"></p>
+  <div class="score" id="score"></div>
+  <h3 id="level"></h3>
+  <p id="description"></p>
+
+  <h3>Saran untukmu</h3>
+  <p id="advice"></p>
+
+  <button onclick="restartTest()">Ulangi Tes</button>
+</section>
+
+<section class="card hidden" id="counseling">
+  <h2>Teman Ceritamu</h2>
+  <p>Pilih teman refleksi yang ingin kamu ajak berbicara.</p>
+
+  <button onclick="chooseCounselor('MIMI')">
+    🌸 MIMI — Teman Cerita
+  </button>
+
+  <button onclick="chooseCounselor('TALA')">
+    🌿 TALA — Teman Cerita
+  </button>
+
+  <p id="counselorMessage"></p>
+
+  <p class="note">
+    Fitur ini masih berupa contoh pesan. AI percakapan belum terhubung.
+    Jika kamu sedang menghadapi masalah berat, bicaralah dengan orang
+    dewasa yang kamu percaya.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  RUANGPULIH © 2026 | Tumbuh Pelan 🌱
+</footer>
+
+<script>
+const questions = [
+  {
+    q: "Ketika seseorang membuatmu kesal, apa yang biasanya kamu lakukan?",
+    a: [
+      "Langsung membalas dengan marah",
+      "Diam dan memendam perasaan",
+      "Menenangkan diri sebelum merespons"
+    ],
+    s: [0, 1, 2]
+  },
+  {
+    q: "Saat menghadapi masalah yang sulit, bagaimana reaksimu?",
+    a: [
+      "Merasa sangat kewalahan",
+      "Mencoba bertahan meskipun sedih",
+      "Mencari cara untuk menyelesaikannya"
+    ],
+    s: [0, 1, 2]
+  },
+  {
+    q: "Ketika teman tidak memahami perasaanmu, apa yang kamu lakukan?",
+    a: [
+      "Marah dan menyalahkannya",
+      "Memilih diam",
+      "Menjelaskan perasaanku dengan baik"
+    ],
+    s: [0, 1, 2]
+  },
+  {
+    q: "Saat merasa kecewa, bagaimana kamu menghadapinya?",
+    a: [
+      "Melampiaskan kekesalan",
+      "Menyendiri tanpa bercerita",
+      "Mencari kegiatan yang menenangkan"
+    ],
+    s: [0, 1, 2]
+  },
+  {
+    q: "Ketika emosimu mulai meningkat, apa yang kamu lakukan?",
+    a: [
+      "Sulit mengendalikan tindakan",
+      "Berusaha diam",
+      "Berhenti sejenak dan mengatur napas"
+    ],
+    s: [0, 1, 2]
+  },
+  {
+    q: "Ketika mendapatkan kritik, bagaimana reaksimu?",
+    a: [
+      "Langsung tersinggung",
+      "Merasa sedih tetapi mencoba mendengarkan",
+      "Memikirkan apakah kritik tersebut bermanfaat"
+    ],
+    s: [0, 1, 2]
+  },
+  {
+    q: "Saat merasa sedih, apa yang biasanya kamu lakukan?",
+    a: [
+      "Mengabaikan perasaan itu",
+      "Mencoba memahami penyebabnya",
+      "Mencari dukungan dari orang terpercaya"
+    ],
+    s: [0, 1, 2]
+  },
+  {
+    q: "Ketika terjadi kesalahpahaman dengan teman, apa yang kamu lakukan?",
+    a: [
+      "Membalas dengan perkataan kasar",
+      "Menunggu sampai suasana lebih tenang",
+      "Mengajak berbicara untuk menyelesaikan masalah"
+    ],
+    s: [0, 1, 2]
+  },
+  {
+    q: "Ketika merasa cemas menghadapi sesuatu, apa yang kamu lakukan?",
+    a: [
+      "Menghindari semuanya",
+      "Mencoba menenangkan diri",
+      "Membuat langkah kecil untuk menghadapinya"
+    ],
+    s: [0, 1, 2]
+  },
+  {
+    q: "Setelah mengalami hari yang melelahkan, bagaimana kamu merawat dirimu?",
+    a: [
+      "Tetap memaksakan diri",
+      "Beristirahat jika ada waktu",
+      "Memberi waktu untuk istirahat dan melakukan hal yang menenangkan"
+    ],
+    s: [0, 1, 2]
+  }
+];
+
+let current = 0;
+let total = 0;
+let username = "";
+
+function startTest() {
+  username = document.getElementById("username").value.trim();
+  const age = Number(document.getElementById("age").value);
+
+  if (!/^[A-Za-z]+$/.test(username)) {
+    document.getElementById("error").innerText =
+      "Gunakan nama buah tanpa angka atau spasi.";
+    return;
+  }
+
+  if (!Number.isInteger(age) || age < 10 || age > 100) {
+    document.getElementById("error").innerText =
+      "Masukkan usia antara 10 sampai 100 tahun.";
+    return;
+  }
+
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("quiz").classList.remove("hidden");
+  document.getElementById("greeting").innerText =
+    "Semangat, " + username + "! Jawablah sesuai perasaanmu.";
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = questions[current];
+
+  document.getElementById("questionNumber").innerText =
+    "Pertanyaan " + (current + 1) + " dari " + questions.length;
+
+  document.getElementById("question").innerText = q.q;
+
+  document.getElementById("progressBar").style.width =
+    ((current + 1) / questions.length * 100) + "%";
+
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+
+  q.a.forEach((answer, i) => {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.innerText = answer;
+    button.onclick = () => selectAnswer(q.s[i]);
+    options.appendChild(button);
+  });
+}
+
+function selectAnswer(points) {
+  total += points;
+  current++;
+
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("counseling").classList.remove("hidden");
+
+  document.getElementById("resultName").innerText =
+    "Hasil untuk " + username;
+
+  document.getElementById("score").innerText =
+    total + " / 20";
+
+  if (total <= 6) {
+    document.getElementById("level").innerText =
+      "Yuk, mulai belajar mengenali emosimu";
+    document.getElementById("description").innerText =
+      "Kamu mungkin masih membutuhkan dukungan untuk memahami dan mengelola emosi. Tidak apa-apa, setiap orang belajar dengan proses yang berbeda.";
+    document.getElementById("advice").innerText =
+      "Cobalah berhenti sejenak ketika emosi meningkat, tarik napas perlahan, dan ceritakan perasaanmu kepada orang yang kamu percaya.";
+  } else if (total <= 13) {
+    document.getElementById("level").innerText =
+      "Kamu sedang bertumbuh";
+    document.getElementById("description").innerText =
+      "Kamu sudah memiliki beberapa cara untuk menghadapi emosi, dan masih bisa mengembangkan kebiasaan yang lebih sehat.";
+    document.getElementById("advice").innerText =
+      "Kenali pemicu emosimu, tuliskan perasaanmu, dan berlatih menyampaikan kebutuhan dengan tenang.";
+  } else {
+    document.getElementById("level").innerText =
+      "Kamu memiliki kebiasaan positif";
+    document.getElementById("description").innerText =
+      "Jawabanmu menunjukkan beberapa kebiasaan pengelolaan emosi yang positif. Tetap ingat bahwa semua emosi boleh dirasakan.";
+    document.getElementById("advice").innerText =
+      "Pertahankan kebiasaan baikmu, tetap beristirahat, dan jangan ragu meminta bantuan saat membutuhkan.";
+  }
+}
+
+function chooseCounselor(name) {
+  const messages = {
+    MIMI: "Hai, aku MIMI. Kamu boleh bercerita tentang perasaanmu. Apa yang sedang kamu rasakan hari ini?",
+    TALA: "Hai, aku TALA. Kita bisa mencoba memahami perasaanmu bersama. Apa yang ingin kamu ceritakan?"
+  };
+
+  document.getElementById("counselorMessage").innerText =
+    messages[name];
+}
+
+function restartTest() {
+  current = 0;
+  total = 0;
+  username = "";
+
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("counseling").classList.add("hidden");
+  document.getElementById("welcome").classList.remove("hidden");
+
+  document.getElementById("username").value = "";
+  document.getElementById("age").value = "";
+  document.getElementById("error").innerText = "";
+  document.getElementById("counselorMessage").innerText = "";
+}
+</script>
+
+</body>
+  </html>
+  
